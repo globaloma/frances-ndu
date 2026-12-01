@@ -5,29 +5,29 @@
  */
 
 export const siteConfig = {
-  name: "Frances Ndu Consults",
-  shortName: "Frances Ndu",
-  monogram: "FN",
-  tagline: "An Exclusive Wellness and Lifestyle Ecosystem for the High-Value Woman",
-  description:
-    "A private wellness and lifestyle circle for ambitious women, where relaxation meets influence and connection leads to opportunity.",
-  url: "https://francesndu.com",
+	name: "Frances Ndu Consults",
+	shortName: "Frances Ndu",
+	monogram: "FN",
+	tagline: "Empowering People. Transforming Lives. Building Wealth.",
+	description:
+		"Frances Ndu Consults is a multidisciplinary consulting and empowerment firm committed to advancing personal development, professional excellence, women's wellness, financial empowerment and sustainable wealth creation..",
+	url: "https://francesndu.com",
 
-  // Placeholder contact details. Replace with real values when available.
-  contact: {
-    // Digits only, international format, no plus sign or spaces.
-    whatsappNumber: "2348000000000",
-    email: "hello@francesndu.com",
-    phoneDisplay: "+234 800 000 0000",
-    location: "Lagos, Nigeria",
-  },
+	// Placeholder contact details. Replace with real values when available.
+	contact: {
+		// Digits only, international format, no plus sign or spaces.
+		whatsappNumber: "2348000000000",
+		email: "hello@francesndu.com",
+		phoneDisplay: "+234 800 000 0000",
+		location: "Abuja, Nigeria",
+	},
 
-  social: {
-    instagram: "#",
-    linkedin: "#",
-    facebook: "#",
-    youtube: "#",
-  },
+	social: {
+		instagram: "#",
+		linkedin: "#",
+		facebook: "#",
+		youtube: "#",
+	},
 } as const;
 
 export const whatsappDefaultMessage =

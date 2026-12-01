@@ -5,16 +5,18 @@
  */
 
 export type IconName =
-  | "sparkles"
-  | "message"
-  | "compass"
-  | "leaf"
-  | "gem"
-  | "users"
-  | "heart"
-  | "flower"
-  | "mic"
-  | "crown";
+	| "sparkles"
+	| "message"
+	| "compass"
+	| "leaf"
+	| "gem"
+	| "users"
+	| "heart"
+	| "flower"
+	| "mic"
+	| "crown"
+	| "map"
+	| "map-pin";
 
 export type ServiceTopic = {
   title: string;
