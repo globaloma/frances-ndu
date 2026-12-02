@@ -31,4 +31,4 @@ export const siteConfig = {
 } as const;
 
 export const whatsappDefaultMessage =
-  "Hello Frances, I visited your website and would like to make an enquiry about your services and possibly book a consultation.";
+	"Hello Frances, I visited your website and would like to make an enquiry about your services and possibly book a consultation.";

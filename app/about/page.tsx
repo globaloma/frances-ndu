@@ -1,27 +1,26 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ConsultationCTA } from "@/components/sections/consultation-cta";
 import { Reveal } from "@/components/ui/reveal";
 import { Icon } from "@/components/ui/icon";
-import { mission, vision, differentiators } from "@/data/brand";
+import { mission, vision } from "@/data/brand";
 import { services } from "@/data/services";
 import { siteConfig } from "@/lib/config";
 import Image from "next/image";
 
-export const metadata: Metadata = {
+export const metadata = {
 	title: "About",
 	description:
 		"Learn about Frances Ndu Consults, a multidisciplinary consulting and empowerment firm advancing personal development, professional excellence, women's wellness and sustainable wealth creation.",
 };
 
 export default function AboutPage() {
-  return (
+	return (
 		<>
 			<PageHero
 				eyebrow="About  Frances Ndu Consults"
-				title="Empowering People. Transforming Lives. Building Wealth."
-				lead="A multidisciplinary consulting and empowerment firm committed to advancing personal development, professional excellence, women's wellness, financial empowerment and sustainable wealth creation."
+				title="Helping Women Grow, Build Wealth and Live Better."
+				lead="We help women develop their potential, build financial confidence, improve their wellbeing and create opportunities for a better future."
 				breadcrumb={[
 					{ label: "Home", href: "/" },
 					{ label: "About", href: "/about" },
@@ -45,28 +44,26 @@ export default function AboutPage() {
 					<div>
 						<SectionHeading
 							eyebrow="Meet Frances"
-							title="The woman building the room she once needed."
+							title="Helping Women Become More."
 						/>
 						<Reveal delay={0.1}>
 							<div className="mt-6 space-y-5 text-[1.05rem] leading-relaxed text-charcoal-soft">
 								<p>
-									Frances Ndu is the founder of Frances Ndu Consults, an
-									initiative driven by her passion for human development,
-									leadership, women's empowerment and sustainable wealth
-									creation.
+									Frances Ndu is passionate about helping people grow, discover
+									their potential and build better lives.
 								</p>
 
 								<p>
-									Through the firm, she brings together professional consulting,
-									capacity development, wellness initiatives, real estate
-									advisory and wealth creation programmes under one platform.
+									Through Frances Ndu Consults, she brings together personal
+									development, leadership, women&apos;s wellness, real estate
+									and wealth creation to help women take meaningful steps
+									towards their goals.
 								</p>
 
 								<p>
-									Her vision is to create an organisation that not only provides
-									professional solutions but also contributes meaningfully to
-									the advancement of individuals, families, businesses and
-									communities.
+									Her work is built around a simple belief: every woman deserves
+									the opportunity to grow, become financially independent and
+									live a fulfilling life.
 								</p>
 							</div>
 						</Reveal>
@@ -103,20 +100,95 @@ export default function AboutPage() {
 			<section className="bg-ivory py-20 sm:py-24">
 				<div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
 					<SectionHeading
-						eyebrow="Our Experience"
-						title="Built on Professional Experience and Collaboration."
+						eyebrow="Professional Experience"
+						title="Experience that supports meaningful growth."
 						align="center"
 					/>
 
 					<Reveal delay={0.1}>
 						<p className="mt-6 text-[1.05rem] leading-relaxed text-charcoal-soft">
-							Our professional experience includes engagements and
-							collaborations involving reputable international and national
-							institutions, including the World Trade Organization (WTO),
-							International Trade Centre (ITC), embassies and the Nigerian
-							Society of Engineers.
+							Frances has spent years working in training, facilitation and
+							personal development. Her experience includes engagements
+							involving the World Trade Organization, the International Trade
+							Centre, embassies and the Nigerian Society of Engineers.
 						</p>
 					</Reveal>
+				</div>
+			</section>
+
+			{/* Video Testimonials */}
+			<section className="bg-cream py-24 sm:py-28">
+				<div className="mx-auto max-w-7xl px-5 sm:px-8">
+					<SectionHeading
+						eyebrow="Client Experiences"
+						title="Hear from Those We Have Worked With."
+						align="center"
+					/>
+
+					<p className="mx-auto mt-5 max-w-2xl text-center leading-relaxed text-charcoal-soft">
+						Listen to people share their experiences and perspectives.
+					</p>
+
+					<div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
+						<Reveal>
+							<div className="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-[var(--shadow-soft)]">
+								<video
+									controls
+									playsInline
+									preload="metadata"
+									className="aspect-video w-full bg-navy-900 object-contain"
+									aria-label="First client video testimonial">
+									<source
+										src="/videos/frances-udu-testimonial1.mp4"
+										type="video/mp4"
+									/>
+									Your browser does not support video playback.
+								</video>
+
+								<div className="p-6">
+									<h3 className="font-serif text-xl text-navy-900">
+										Wealth Creation Hub Testimonial
+									</h3>
+
+									<p className="mt-3 text-sm leading-relaxed text-charcoal-soft">
+										A client shares her experience at our Wealth Creation Hub
+										event held at Top Golf Club, Abuja. She talks about how our
+										support helped her get started in real estate and work
+										towards achieving good returns on her investment.
+									</p>
+								</div>
+							</div>
+						</Reveal>
+
+						<Reveal delay={0.1}>
+							<div className="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-[var(--shadow-soft)]">
+								<video
+									controls
+									playsInline
+									preload="metadata"
+									className="aspect-video w-full bg-navy-900 object-contain"
+									aria-label="Second client video testimonial">
+									<source
+										src="/videos/frances-udu-testimonial-2.mp4"
+										type="video/mp4"
+									/>
+									Your browser does not support video playback.
+								</video>
+								<div className="p-6">
+									<h3 className="font-serif text-xl text-navy-900">
+										Wealth Creation Hub Testimonial
+									</h3>
+
+									<p className="mt-3 text-sm leading-relaxed text-charcoal-soft">
+										A client shares her experience at our Wealth Creation Hub
+										event held at Top Golf Club, Abuja. She talks about how our
+										support helped her get started in real estate and work
+										towards achieving good returns on her investment.
+									</p>
+								</div>
+							</div>
+						</Reveal>
+					</div>
 				</div>
 			</section>
 
@@ -196,8 +268,8 @@ export default function AboutPage() {
 			</section>
 
 			<ConsultationCTA
-				heading="Come and see the room for yourself."
-				text="If any of this resonates, the next step is simple. Start a private conversation with Frances and her team."
+				heading="Take the next step in your growth."
+				text="If you are ready to develop your skills, explore coaching or improve your wellbeing, start a conversation with Frances and her team."
 			/>
 		</>
 	);

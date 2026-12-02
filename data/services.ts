@@ -1,7 +1,6 @@
 /**
- * Service content.
- * All copy here is editable placeholder material written in the brand voice.
- * It is not a confirmed curriculum. Replace freely as final content arrives.
+ * Service content for Frances Ndu Consults.
+ * Content is based on the services and activities confirmed so far.
  */
 
 export type IconName =
@@ -19,580 +18,361 @@ export type IconName =
 	| "map-pin";
 
 export type ServiceTopic = {
-  title: string;
-  description: string;
+	title: string;
+	description: string;
 };
 
 export type ServiceStep = {
-  title: string;
-  description: string;
+	title: string;
+	description: string;
 };
 
 export type Faq = {
-  question: string;
-  answer: string;
+	question: string;
+	answer: string;
 };
 
 export type Service = {
-  slug: string;
-  title: string;
-  shortTitle: string;
-  icon: IconName;
-  eyebrow: string;
-  tagline: string;
-  intro: string;
-  overview: string;
-  topics: ServiceTopic[];
-  audience: string[];
-  benefits: ServiceTopic[];
-  process: ServiceStep[];
-  faqs: Faq[];
-  relatedProgrammes: string[];
+	slug: string;
+	title: string;
+	shortTitle: string;
+	icon: IconName;
+	eyebrow: string;
+	tagline: string;
+	intro: string;
+	overview: string;
+	topics: ServiceTopic[];
+	audience: string[];
+	benefits: ServiceTopic[];
+	process: ServiceStep[];
+	faqs: Faq[];
+	relatedProgrammes: string[];
 };
 
 export const services: Service[] = [
-  {
-    slug: "soft-skills",
-    title: "Soft Skills Development",
-    shortTitle: "Soft Skills",
-    icon: "sparkles",
-    eyebrow: "Presence and poise",
-    tagline: "The quiet skills that decide how far your talent travels.",
-    intro:
-      "Technical ability opens a door. The way you carry yourself in the room is what keeps it open. This work refines the human skills that shape every relationship, negotiation and first impression.",
-    overview:
-      "Soft skills are the difference between being competent and being unforgettable. Over a series of guided sessions we look closely at how you listen, how you respond under pressure, and how you build trust quickly. The goal is a composed, warm and deliberate presence that feels entirely your own.",
-    topics: [
-      {
-        title: "Emotional intelligence",
-        description:
-          "Read a room with accuracy, manage your own reactions, and respond with intention rather than impulse.",
-      },
-      {
-        title: "Interpersonal relationships",
-        description:
-          "Build rapport that lasts, set healthy boundaries, and handle difficult people with grace.",
-      },
-      {
-        title: "Teamwork and collaboration",
-        description:
-          "Contribute in a way that lifts the whole group and makes others want to work beside you.",
-      },
-      {
-        title: "Professional etiquette",
-        description:
-          "Move through any setting, from a boardroom to a private dinner, with ease and confidence.",
-      },
-      {
-        title: "Personal effectiveness",
-        description:
-          "Protect your energy, prioritise what matters, and follow through without burning out.",
-      },
-      {
-        title: "Adaptability",
-        description:
-          "Stay steady when plans change and treat every shift as a chance to show your range.",
-      },
-    ],
-    audience: [
-      "Professionals stepping into more visible roles",
-      "Entrepreneurs who want their presence to match their ambition",
-      "Women returning to work who want to rebuild confidence",
-      "Anyone who feels capable but wants to feel polished",
-    ],
-    benefits: [
-      {
-        title: "A calmer presence",
-        description: "You walk into rooms grounded, warm and fully yourself.",
-      },
-      {
-        title: "Stronger relationships",
-        description: "People trust you faster and stay in your corner longer.",
-      },
-      {
-        title: "Fewer avoidable missteps",
-        description: "You handle tension and awkward moments with quiet skill.",
-      },
-      {
-        title: "A reputation that travels",
-        description: "The way you make people feel becomes the thing they remember.",
-      },
-    ],
-    process: [
-      {
-        title: "Discovery",
-        description:
-          "We begin with a private conversation to understand where you are and where you want to be.",
-      },
-      {
-        title: "Focused sessions",
-        description:
-          "We work through the skills that matter most to you, with real scenarios and honest feedback.",
-      },
-      {
-        title: "Practice and refinement",
-        description:
-          "You apply each skill in your own life and we refine your approach together.",
-      },
-      {
-        title: "Integration",
-        description:
-          "The new habits settle in so your growth holds long after the sessions end.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Is this for beginners or experienced professionals?",
-        answer:
-          "Both. The work meets you where you are and stretches you from there. Sessions are tailored to your level and your goals.",
-      },
-      {
-        question: "Can soft skills really be taught?",
-        answer:
-          "Yes. They are learned behaviours, not fixed traits. With the right attention and practice they become second nature.",
-      },
-      {
-        question: "Do you work one to one or in groups?",
-        answer:
-          "Both formats are available. One to one offers depth and privacy, while small groups add the energy of shared learning.",
-      },
-    ],
-    relatedProgrammes: ["Creative and Social Bonding", "Networking and Growth"],
-  },
-  {
-    slug: "communication-skills",
-    title: "Communication Skills",
-    shortTitle: "Communication",
-    icon: "message",
-    eyebrow: "Voice and influence",
-    tagline: "Say what you mean and be heard the way you intended.",
-    intro:
-      "Your ideas deserve a clear voice. This work helps you speak with confidence, listen with intention, and communicate in a way that moves people toward you rather than past you.",
-    overview:
-      "Great communication is not about speaking more. It is about being understood and remembered. We look at how you structure your thoughts, how you hold attention, and how you adjust your message for the person in front of you. The result is a voice that feels natural, assured and persuasive.",
-    topics: [
-      {
-        title: "Effective communication",
-        description:
-          "Make your point with clarity so your message lands the first time, every time.",
-      },
-      {
-        title: "Public speaking",
-        description:
-          "Stand in front of any audience with steadiness, warmth and command.",
-      },
-      {
-        title: "Active listening",
-        description:
-          "Hear what is really being said and respond in a way that builds genuine connection.",
-      },
-      {
-        title: "Confidence in communication",
-        description:
-          "Replace hesitation with calm conviction, even in high pressure conversations.",
-      },
-      {
-        title: "Presentation skills",
-        description:
-          "Shape a story that holds attention from the first line to the last.",
-      },
-      {
-        title: "Professional communication",
-        description:
-          "Write and speak with a polish that reflects the quality of your work.",
-      },
-    ],
-    audience: [
-      "Women who dislike speaking in front of a room",
-      "Leaders who want their message to carry further",
-      "Founders pitching ideas, products and themselves",
-      "Anyone who feels their ideas get lost in the delivery",
-    ],
-    benefits: [
-      {
-        title: "Clear, confident delivery",
-        description: "You speak without second guessing every word.",
-      },
-      {
-        title: "Attention that holds",
-        description: "People lean in when you begin to speak.",
-      },
-      {
-        title: "Persuasion with integrity",
-        description: "You move people by being clear and sincere, not loud.",
-      },
-      {
-        title: "Presence on any stage",
-        description: "From a quiet meeting to a full auditorium, you feel ready.",
-      },
-    ],
-    process: [
-      {
-        title: "Assessment",
-        description:
-          "We look at how you communicate now and name the specific habits worth changing.",
-      },
-      {
-        title: "Skill building",
-        description:
-          "We practise structure, voice and delivery until clarity becomes your default.",
-      },
-      {
-        title: "Live rehearsal",
-        description:
-          "You rehearse real talks, pitches or conversations with close feedback.",
-      },
-      {
-        title: "Mastery",
-        description:
-          "You step into the moment that matters knowing exactly how to hold it.",
-      },
-    ],
-    faqs: [
-      {
-        question: "I get very nervous speaking. Can this help?",
-        answer:
-          "Yes. Nerves are normal and workable. We build your confidence gradually so speaking starts to feel steady rather than frightening.",
-      },
-      {
-        question: "Can we prepare for a specific event?",
-        answer:
-          "Absolutely. If you have a talk, pitch or interview coming up, we can shape the sessions entirely around it.",
-      },
-      {
-        question: "Is this only about public speaking?",
-        answer:
-          "No. It covers everyday conversations, written communication and listening, which is where most influence is actually built.",
-      },
-    ],
-    relatedProgrammes: ["Networking and Growth", "Lifestyle and Leisure"],
-  },
-  {
-    slug: "leadership",
-    title: "Leadership Development",
-    shortTitle: "Leadership",
-    icon: "compass",
-    eyebrow: "Vision and command",
-    tagline: "Lead from who you are, not from who you think you should be.",
-    intro:
-      "Leadership is not a title. It is the ability to carry a vision and bring people with you. This work develops the clarity, confidence and judgement that let you lead in a way that is unmistakably yours.",
-    overview:
-      "The strongest leaders are not the loudest. They are the clearest. We work on how you make decisions, how you hold a team, and how you stay grounded when the stakes rise. You leave with a leadership style that feels authentic and a quiet authority that others respond to.",
-    topics: [
-      {
-        title: "Leadership foundations",
-        description:
-          "Understand what leadership asks of you and how to meet it on your own terms.",
-      },
-      {
-        title: "Decision making",
-        description:
-          "Make sound choices with confidence, even when the picture is incomplete.",
-      },
-      {
-        title: "Strategic thinking",
-        description:
-          "See the longer game and position yourself and your work for it.",
-      },
-      {
-        title: "Team leadership",
-        description:
-          "Bring out the best in people and build a group that trusts your direction.",
-      },
-      {
-        title: "Influence and confidence",
-        description:
-          "Earn genuine buy in without needing to raise your voice.",
-      },
-      {
-        title: "Personal leadership",
-        description:
-          "Lead yourself first, with the discipline and self respect that everything else rests on.",
-      },
-    ],
-    audience: [
-      "Women moving into leadership for the first time",
-      "Managers who want to lead with more confidence",
-      "Founders building and guiding a team",
-      "Established leaders who want to lead more intentionally",
-    ],
-    benefits: [
-      {
-        title: "Clear direction",
-        description: "You know where you are going and can take people with you.",
-      },
-      {
-        title: "Decisive judgement",
-        description: "You decide with confidence instead of circling the same questions.",
-      },
-      {
-        title: "A team that trusts you",
-        description: "People follow your lead because they believe in it.",
-      },
-      {
-        title: "Grace under pressure",
-        description: "You stay steady and clear when the stakes are highest.",
-      },
-    ],
-    process: [
-      {
-        title: "Leadership profile",
-        description:
-          "We map your strengths, your style and the situations that challenge you most.",
-      },
-      {
-        title: "Capability building",
-        description:
-          "We strengthen decision making, strategy and the way you hold a room.",
-      },
-      {
-        title: "Real world application",
-        description:
-          "You lead through live situations with support and honest reflection.",
-      },
-      {
-        title: "Lasting change",
-        description:
-          "Your new leadership habits become the way you naturally operate.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Do I need to already be in a leadership role?",
-        answer:
-          "No. This work suits women preparing for leadership as much as those already in it. We start from where you stand.",
-      },
-      {
-        question: "Will this change who I am as a leader?",
-        answer:
-          "It will sharpen who you already are. The aim is an authentic leadership style, never a borrowed one.",
-      },
-      {
-        question: "How is progress measured?",
-        answer:
-          "Through the real situations you face. We set clear goals early and track how your confidence and results shift over time.",
-      },
-    ],
-    relatedProgrammes: ["Networking and Growth", "Travel and Retreats"],
-  },
-  {
-    slug: "wellness-coaching",
-    title: "Wellness Coaching",
-    shortTitle: "Wellness",
-    icon: "leaf",
-    eyebrow: "Rest and renewal",
-    tagline: "Success means little without the wellbeing to enjoy it.",
-    intro:
-      "Ambition and wellbeing are not opposites. The most capable women protect their energy as carefully as their calendar. This work helps you recharge mentally and emotionally and build a life that feels as good as it looks.",
-    overview:
-      "Wellness coaching creates a safe, confidential space to step back and breathe. We look at how you rest, how you set boundaries, and how you design a life that is intentional rather than reactive. The aim is simple. You feel grounded, restored and fully present in your own life.",
-    topics: [
-      {
-        title: "Personal wellbeing",
-        description:
-          "Tend to your mental and emotional health with the same care you give your goals.",
-      },
-      {
-        title: "Self awareness",
-        description:
-          "Understand your patterns, your needs and what truly restores you.",
-      },
-      {
-        title: "Work life balance",
-        description:
-          "Build a rhythm that lets you achieve without running yourself down.",
-      },
-      {
-        title: "Intentional living",
-        description:
-          "Make deliberate choices about your time, your space and your energy.",
-      },
-      {
-        title: "Personal growth",
-        description:
-          "Keep evolving in a way that feels nourishing rather than exhausting.",
-      },
-      {
-        title: "Wellness practices",
-        description:
-          "Create simple, sustainable rituals that keep you steady through busy seasons.",
-      },
-    ],
-    audience: [
-      "High achieving women carrying a heavy load",
-      "Founders and executives running close to empty",
-      "Women navigating a demanding season of life",
-      "Anyone who wants to feel well, not just look well",
-    ],
-    benefits: [
-      {
-        title: "Restored energy",
-        description: "You move through your days with more calm and more capacity.",
-      },
-      {
-        title: "Clearer boundaries",
-        description: "You protect your time and your peace without guilt.",
-      },
-      {
-        title: "A life by design",
-        description: "Your days reflect your values rather than everyone else's demands.",
-      },
-      {
-        title: "Lasting steadiness",
-        description: "You build habits that hold you up through the busiest seasons.",
-      },
-    ],
-    process: [
-      {
-        title: "Private check in",
-        description:
-          "We begin with an honest, confidential conversation about how you really are.",
-      },
-      {
-        title: "Gentle assessment",
-        description:
-          "We notice where your energy leaks and what genuinely restores you.",
-      },
-      {
-        title: "Practice and rhythm",
-        description:
-          "You build simple practices that fit your life and actually last.",
-      },
-      {
-        title: "Sustained wellbeing",
-        description:
-          "Rest and renewal become part of how you live, not an afterthought.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Is this therapy?",
-        answer:
-          "No. Wellness coaching is forward looking and practical. It focuses on your wellbeing, habits and lifestyle rather than clinical treatment.",
-      },
-      {
-        question: "Everything feels confidential. Is it?",
-        answer:
-          "Completely. Privacy and discretion are at the heart of this work. What is shared stays between us, always.",
-      },
-      {
-        question: "I have no time. How can I add wellness?",
-        answer:
-          "This is exactly the right place to start. We build small, realistic practices that fit the life you already have.",
-      },
-    ],
-    relatedProgrammes: ["Wellness and Reset", "Travel and Retreats"],
-  },
-  {
-    slug: "womens-empowerment",
-    title: "Women's Empowerment",
-    shortTitle: "Empowerment",
-    icon: "gem",
-    eyebrow: "Belonging and growth",
-    tagline: "You were never meant to rise alone.",
-    intro:
-      "Growth is faster and far warmer in good company. This work connects personal development with genuine community, so you grow surrounded by women who want to see you win.",
-    overview:
-      "Empowerment is more than motivation. It is self discovery, confidence and belonging woven together. We help you reconnect with who you are, find your footing, and step into rooms full of women who share your ambition and your values. You leave more sure of yourself and far less alone.",
-    topics: [
-      {
-        title: "Personal development",
-        description:
-          "Grow with intention and build a foundation that supports everything you want next.",
-      },
-      {
-        title: "Confidence building",
-        description:
-          "Trade self doubt for a quiet, durable belief in your own worth.",
-      },
-      {
-        title: "Self discovery",
-        description:
-          "Reconnect with your values, your voice and what you truly want.",
-      },
-      {
-        title: "Community engagement",
-        description:
-          "Find your people and build relationships rooted in trust and respect.",
-      },
-      {
-        title: "Personal growth",
-        description:
-          "Keep becoming a fuller version of yourself, season after season.",
-      },
-      {
-        title: "Empowerment experiences",
-        description:
-          "Share curated spaces where women recharge, connect and rise together.",
-      },
-    ],
-    audience: [
-      "Women ready to invest in their own growth",
-      "Those seeking genuine community over surface connections",
-      "Women rebuilding confidence after a hard season",
-      "Anyone who wants to grow among women who truly get it",
-    ],
-    benefits: [
-      {
-        title: "Renewed confidence",
-        description: "You back yourself again, fully and without apology.",
-      },
-      {
-        title: "Real belonging",
-        description: "You gain a circle of women who celebrate your progress.",
-      },
-      {
-        title: "A clearer sense of self",
-        description: "You reconnect with what you want and who you are.",
-      },
-      {
-        title: "Momentum that lasts",
-        description: "You keep growing long after the first spark.",
-      },
-    ],
-    process: [
-      {
-        title: "Warm welcome",
-        description:
-          "We start with a conversation about where you are and what you are hoping for.",
-      },
-      {
-        title: "Inner work",
-        description:
-          "We rebuild confidence and clarity from the inside out.",
-      },
-      {
-        title: "Connection",
-        description:
-          "You step into curated spaces and relationships with other women.",
-      },
-      {
-        title: "Ongoing growth",
-        description:
-          "You keep rising, held by a community that has your back.",
-      },
-    ],
-    faqs: [
-      {
-        question: "What makes this different from a typical group?",
-        answer:
-          "This is a curated, confidential space built on trust. It is depth over surface, with zero tolerance for gossip or competition.",
-      },
-      {
-        question: "Do I have to share personal things?",
-        answer:
-          "Only what you choose to. You set your own pace. The space is safe, but it is never demanding.",
-      },
-      {
-        question: "Is this coaching or community?",
-        answer:
-          "Both. It blends personal development with genuine connection, because the two grow far stronger together.",
-      },
-    ],
-    relatedProgrammes: ["Creative and Social Bonding", "Wellness and Reset"],
-  },
+	{
+		slug: "soft-skills-training",
+		title: "Soft Skills Training",
+		shortTitle: "Soft Skills",
+		icon: "sparkles",
+		eyebrow: "Skills for personal and professional growth",
+		tagline:
+			"Build the confidence and people skills that help you work and relate better with others.",
+		intro:
+			"Technical knowledge is important, but how you communicate, work with people and handle everyday challenges matters too. Frances Ndu Consults provides soft skills training to help individuals develop these important abilities.",
+		overview:
+			"Our soft skills training focuses on practical skills that support personal effectiveness and professional growth. Topics include communication, leadership, public speaking, teamwork and emotional intelligence. Training can be relevant to individuals as well as organisations looking to support the development of their people.",
+		topics: [
+			{
+				title: "Communication Skills",
+				description:
+					"Develop clearer ways to express your ideas, listen to others and communicate effectively.",
+			},
+			{
+				title: "Leadership Development",
+				description:
+					"Understand the qualities of effective leadership and develop the confidence to take responsibility and guide others.",
+			},
+			{
+				title: "Public Speaking",
+				description:
+					"Build confidence when speaking to an audience, sharing ideas or making presentations.",
+			},
+			{
+				title: "Emotional Intelligence",
+				description:
+					"Improve your understanding of emotions and how they influence your decisions and relationships.",
+			},
+			{
+				title: "Teamwork and Collaboration",
+				description:
+					"Learn how to work constructively with others, contribute to shared goals and build better working relationships.",
+			},
+			{
+				title: "Professional Development",
+				description:
+					"Strengthen the personal conduct, confidence and interpersonal skills that support professional growth.",
+			},
+		],
+		audience: [
+			"Women looking to develop their personal and professional skills",
+			"Professionals seeking to improve their communication and leadership abilities",
+			"Entrepreneurs and business owners",
+			"Organisations interested in staff development and training",
+		],
+		benefits: [
+			{
+				title: "Improved communication",
+				description:
+					"Express your thoughts and ideas more clearly and confidently.",
+			},
+			{
+				title: "Greater self-confidence",
+				description:
+					"Become more comfortable contributing ideas, speaking up and taking responsibility.",
+			},
+			{
+				title: "Stronger working relationships",
+				description:
+					"Develop skills that support better teamwork and interactions with others.",
+			},
+			{
+				title: "Personal and professional growth",
+				description:
+					"Build abilities that can support your development at work and in everyday life.",
+			},
+		],
+		process: [
+			{
+				title: "Make an enquiry",
+				description:
+					"Get in touch to discuss the training you are interested in.",
+			},
+			{
+				title: "Discuss your needs",
+				description:
+					"We identify the skills or areas of development relevant to you or your organisation.",
+			},
+			{
+				title: "Explore the training",
+				description:
+					"We discuss suitable training topics and the next steps based on your needs.",
+			},
+		],
+		faqs: [
+			{
+				question: "What areas do your soft skills training cover?",
+				answer:
+					"Training areas include communication, leadership, public speaking, emotional intelligence, teamwork and professional development.",
+			},
+			{
+				question: "Do you provide training for organisations?",
+				answer:
+					"Yes. Organisations can enquire about training to support the communication, leadership and professional development of their staff.",
+			},
+			{
+				question: "Can an individual enquire about training?",
+				answer:
+					"Yes. Individuals can get in touch to discuss the skills they want to develop.",
+			},
+		],
+		relatedProgrammes: [],
+	},
+
+	{
+		slug: "personal-development-financial-empowerment",
+		title: "Personal Development & Financial Empowerment",
+		shortTitle: "Personal & Financial Growth",
+		icon: "gem",
+		eyebrow: "Personal growth and financial awareness",
+		tagline:
+			"Develop yourself, understand your opportunities and take informed steps towards your financial goals.",
+		intro:
+			"Personal growth includes understanding your abilities, building confidence and making informed decisions about your future. Frances Ndu Consults supports women through personal development and financial empowerment, including education and exposure to real estate investment opportunities.",
+		overview:
+			"This service brings together personal development and financial empowerment. It supports women who want to grow in confidence, understand their goals and become more informed about opportunities for building wealth. Real estate investment is one area explored as a potential path towards financial growth. Frances shares knowledge and guidance, and professional real estate consultants may also be invited to provide specialist insight where appropriate.",
+		topics: [
+			{
+				title: "Personal Development",
+				description:
+					"Build self-awareness, recognise your strengths and identify areas where you want to grow.",
+			},
+			{
+				title: "Confidence and Self-Belief",
+				description:
+					"Develop a stronger sense of your abilities and become more confident in pursuing your goals.",
+			},
+			{
+				title: "Goal Setting and Personal Growth",
+				description:
+					"Clarify what you want to achieve and consider practical steps towards your personal goals.",
+			},
+			{
+				title: "Financial Awareness",
+				description:
+					"Develop a better understanding of financial opportunities and the importance of informed financial decisions.",
+			},
+			{
+				title: "Wealth Creation Education",
+				description:
+					"Explore different ideas and opportunities related to building and managing wealth.",
+			},
+			{
+				title: "Real Estate Investment Education",
+				description:
+					"Learn about real estate as a potential investment opportunity, with access to specialist knowledge from professional real estate consultants where appropriate.",
+			},
+		],
+		audience: [
+			"Women interested in personal development and self-improvement",
+			"Women who want to build confidence and become more intentional about their goals",
+			"Women interested in learning about wealth creation opportunities",
+			"Women who want to understand real estate investment opportunities",
+		],
+		benefits: [
+			{
+				title: "Greater self-awareness",
+				description:
+					"Develop a clearer understanding of your strengths, goals and areas for growth.",
+			},
+			{
+				title: "Increased confidence",
+				description:
+					"Become more confident in your abilities and the decisions you make about your future.",
+			},
+			{
+				title: "Better financial awareness",
+				description:
+					"Gain exposure to financial opportunities and information that can help you make more informed decisions.",
+			},
+			{
+				title: "Knowledge of real estate opportunities",
+				description:
+					"Develop a better understanding of real estate investment as one possible avenue for wealth creation.",
+			},
+		],
+		process: [
+			{
+				title: "Make an enquiry",
+				description:
+					"Get in touch and share the areas of personal development or financial empowerment that interest you.",
+			},
+			{
+				title: "Discuss your interests",
+				description:
+					"We discuss your goals and the areas you would like to understand better.",
+			},
+			{
+				title: "Explore relevant guidance",
+				description:
+					"Depending on the subject, learning and guidance may be provided by Frances or through invited professionals with relevant expertise.",
+			},
+		],
+		faqs: [
+			{
+				question: "What does personal and financial empowerment cover?",
+				answer:
+					"It covers personal development, confidence, goal setting, financial awareness and learning about opportunities for wealth creation, including real estate investment.",
+			},
+			{
+				question: "Does Frances provide real estate investment education?",
+				answer:
+					"Yes. Frances shares knowledge and empowerment guidance in this area. Professional real estate consultants may also be invited to provide specialist information and guidance.",
+			},
+			{
+				question: "Do I need experience in real estate to enquire?",
+				answer:
+					"You can enquire even if you are new to the subject. The aim is to help you learn more about real estate investment and understand the opportunities and considerations involved.",
+			},
+			{
+				question: "Does the service guarantee investment returns?",
+				answer:
+					"No. Real estate investment involves risks, and returns are not guaranteed. The focus is on education, awareness and helping women make informed decisions.",
+			},
+		],
+		relatedProgrammes: [],
+	},
+
+	{
+		slug: "womens-wellness",
+		title: "Women's Wellness",
+		shortTitle: "Women's Wellness",
+		icon: "leaf",
+		eyebrow: "Wellbeing, connection and experience",
+		tagline:
+			"Make room for activities, experiences and connections that support your wellbeing.",
+		intro:
+			"Wellbeing is an important part of personal growth. Frances Ndu Consults encourages women to make time for activities and experiences that support an active, connected and fulfilling life.",
+		overview:
+			"Women's Wellness brings women together through activities and social experiences. These include golf, exercise and social gatherings. The aim is to create opportunities for women to enjoy new experiences, connect with others and give attention to their wellbeing.",
+		topics: [
+			{
+				title: "Golf",
+				description:
+					"Take part in golf-related activities and enjoy opportunities to learn, participate and connect with other women.",
+			},
+			{
+				title: "Exercise and Physical Activity",
+				description:
+					"Make time for physical activities that encourage movement and an active lifestyle.",
+			},
+			{
+				title: "Social Gatherings",
+				description:
+					"Connect with other women through social activities and shared experiences.",
+			},
+			{
+				title: "Wellbeing and Connection",
+				description:
+					"Create space for activities that encourage personal wellbeing and meaningful social interaction.",
+			},
+		],
+		audience: [
+			"Women interested in wellbeing and an active lifestyle",
+			"Women who enjoy social activities and shared experiences",
+			"Women interested in trying activities such as golf",
+			"Women looking for opportunities to connect with others",
+		],
+		benefits: [
+			{
+				title: "Opportunities to stay active",
+				description:
+					"Make room for physical activities and experiences that encourage movement.",
+			},
+			{
+				title: "New experiences",
+				description:
+					"Explore activities and interests that you may not have tried before.",
+			},
+			{
+				title: "Social connection",
+				description:
+					"Meet and interact with other women through shared activities.",
+			},
+			{
+				title: "Time for wellbeing",
+				description:
+					"Give yourself opportunities to step away from daily demands and take part in enjoyable activities.",
+			},
+		],
+		process: [
+			{
+				title: "Make an enquiry",
+				description:
+					"Get in touch to learn more about the women's wellness activities.",
+			},
+			{
+				title: "Find out what's planned",
+				description:
+					"Ask about available activities, gatherings and upcoming experiences.",
+			},
+			{
+				title: "Take part",
+				description:
+					"Choose the activities that interest you and follow the participation details provided.",
+			},
+		],
+		faqs: [
+			{
+				question: "What activities are part of Women's Wellness?",
+				answer:
+					"Activities include golf, exercise and social gatherings. You can enquire to learn more about what is available.",
+			},
+			{
+				question: "Do I need to know how to play golf?",
+				answer:
+					"You can enquire about the golf activities and ask about the participation requirements for each activity.",
+			},
+			{
+				question: "How can I find out about upcoming activities?",
+				answer:
+					"Contact Frances Ndu Consults to ask about planned activities and how to participate.",
+			},
+		],
+		relatedProgrammes: [],
+	},
 ];
 
 export function getService(slug: string): Service | undefined {
-  return services.find((s) => s.slug === slug);
+	return services.find((service) => service.slug === slug);
 }
