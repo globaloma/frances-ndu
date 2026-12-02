@@ -8,17 +8,16 @@ export const siteConfig = {
 	name: "Frances Ndu Consults",
 	shortName: "Frances Ndu",
 	monogram: "FN",
-	tagline: "Empowering People. Transforming Lives. Building Wealth.",
+	tagline: "Empowering Women. Developing People. Transforming Lives.",
 	description:
-		"Frances Ndu Consults is a multidisciplinary consulting and empowerment firm committed to advancing personal development, professional excellence, women's wellness, financial empowerment and sustainable wealth creation..",
+		"Frances Ndu Consults supports women through personal development, financial empowerment and wellness, while helping individuals and organisations build confidence, strengthen professional skills and achieve meaningful growth.",
 	url: "https://francesndu.com",
 
-	// Placeholder contact details. Replace with real values when available.
-	contact: {
+ 	contact: {
 		// Digits only, international format, no plus sign or spaces.
-		whatsappNumber: "2348000000000",
-		email: "hello@francesndu.com",
-		phoneDisplay: "+234 800 000 0000",
+		whatsappNumber: "2347080815918",
+		email: "francesnduconsults@gmail.com",
+		phoneDisplay: "+234 708 0815 918",
 		location: "Abuja, Nigeria",
 	},
 
@@ -31,4 +30,4 @@ export const siteConfig = {
 } as const;
 
 export const whatsappDefaultMessage =
-	"Hello Frances, I visited your website and would like to make an enquiry about your services and possibly book a consultation.";
+	"Hello Frances, I visited your website and would like to learn more about your services.";

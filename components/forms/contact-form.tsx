@@ -182,10 +182,6 @@ export function ContactForm() {
         )}
       </button>
 
-      <p className="text-xs leading-relaxed text-charcoal-soft/70">
-        This form is a demonstration. No email service is connected yet, so nothing
-        is sent or stored when you submit.
-      </p>
     </form>
   );
 }

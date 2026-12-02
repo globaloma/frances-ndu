@@ -1,51 +1,52 @@
 import type { IconName } from "./services";
 
 /**
- * The five curated pillars of the Frances Ndu ecosystem.
- * Drawn from the brand prospectus. These shape the community experience.
+ * Key areas of focus for Frances Ndu Consults.
+ * These reflect the brand's work in personal development,
+ * financial empowerment, wellness and organisational growth.
  */
 
 export type Pillar = {
-  number: string;
-  title: string;
-  icon: IconName;
-  description: string;
+	number: string;
+	title: string;
+	icon: IconName;
+	description: string;
 };
 
 export const pillars: Pillar[] = [
-  {
-    number: "01",
-    title: "Wellness and Reset",
-    icon: "flower",
-    description:
-      "Spa experiences, yoga, pilates, meditation, mental wellness sessions and quiet retreat days to help you recharge.",
-  },
-  {
-    number: "02",
-    title: "Lifestyle and Leisure",
-    icon: "crown",
-    description:
-      "Golfing, fine dining experiences, tea tastings and considered luxury outings for the woman who enjoys the finer things.",
-  },
-  {
-    number: "03",
-    title: "Creative and Social Bonding",
-    icon: "sparkles",
-    description:
-      "Candle making, book clubs, art sessions and themed social evenings that turn acquaintances into real friendships.",
-  },
-  {
-    number: "04",
-    title: "Networking and Growth",
-    icon: "users",
-    description:
-      "Business conversations, collaboration sessions, skill building workshops and intimate guest speaker evenings.",
-  },
-  {
-    number: "05",
-    title: "Travel and Retreats",
-    icon: "compass",
-    description:
-      "Local and international trips, curated retreats and luxury getaways designed around rest and connection.",
-  },
+	{
+		number: "01",
+		title: "Personal Development",
+		icon: "compass",
+		description:
+			"Encouraging self-awareness, confidence and continuous growth through learning and practical personal development experiences.",
+	},
+	{
+		number: "02",
+		title: "Leadership and Communication",
+		icon: "users",
+		description:
+			"Building leadership, public speaking, communication and interpersonal skills that support personal and professional growth.",
+	},
+	{
+		number: "03",
+		title: "Financial Empowerment",
+		icon: "gem",
+		description:
+			"Helping women build financial awareness, explore wealth creation opportunities and learn about options such as real estate investment through relevant professional guidance.",
+	},
+	{
+		number: "04",
+		title: "Women's Wellness",
+		icon: "flower",
+		description:
+			"Promoting healthier lifestyles through wellness activities, exercise, social experiences and opportunities to prioritise personal well-being.",
+	},
+	{
+		number: "05",
+		title: "Organisational Development",
+		icon: "sparkles",
+		description:
+			"Supporting organisations with staff development and training that strengthen professional skills, workplace communication and leadership.",
+	},
 ];

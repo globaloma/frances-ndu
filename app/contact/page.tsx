@@ -107,10 +107,7 @@ export default function ContactPage() {
                       </a>
                     ))}
                   </div>
-                  <p className="mt-5 text-xs italic text-charcoal-soft/60">
-                    Contact details above are placeholders. Replace them with real
-                    information when available.
-                  </p>
+               
                 </div>
               </div>
             </Reveal>

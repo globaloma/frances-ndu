@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/header";
 import { SiteFooter } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
+import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { siteConfig } from "@/lib/config";
 
 const cormorant = Cormorant_Garamond({
@@ -58,6 +59,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <SiteFooter />
         <FloatingWhatsApp />
+        <ScrollToTop />
       </body>
     </html>
   );

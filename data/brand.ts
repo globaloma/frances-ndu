@@ -1,15 +1,15 @@
 import type { IconName } from "./services";
 
 /**
- * Core brand content drawn from the Frances Ndu prospectus.
- * Vision, mission, values and differentiators.
+ * Core brand content for Frances Ndu Consults.
+ * Vision, mission, values and approach.
  */
 
 export const vision =
-	"To become a leading centre of excellence in consulting, human capital development, women's wellness and wealth creation, empowering individuals and organisations to achieve sustainable growth, financial independence and lasting impact.";
+	"To see women and organisations become more confident, capable and equipped to create meaningful growth, improve lives and make a lasting impact.";
 
 export const mission =
-	"To deliver innovative consulting solutions, transformative learning experiences, holistic wellness programmes and strategic wealth creation opportunities that empower women, individuals, strengthen organisations and improve lives.";
+	"To support women through practical learning, personal development, financial empowerment education and wellness experiences, while helping organisations develop the skills and confidence needed to grow.";
 
 export type Value = {
 	title: string;
@@ -21,35 +21,38 @@ export const values: Value[] = [
 	{
 		title: "Excellence",
 		icon: "sparkles",
-		description: "Maintaining high standards in every service and engagement.",
+		description:
+			"Delivering quality training, services and experiences with care and professionalism.",
 	},
 	{
 		title: "Integrity",
 		icon: "compass",
 		description:
-			"Building relationships through transparency, accountability and trust.",
+			"Acting with honesty, transparency and accountability in every relationship.",
 	},
 	{
 		title: "Empowerment",
-		icon: "compass",
+		icon: "gem",
 		description:
-			"Equipping individuals with the knowledge, skills and opportunities to succeed.",
+			"Sharing knowledge and building practical skills that help people make informed decisions and take meaningful steps forward.",
 	},
 	{
-		title: "Innovation",
+		title: "Growth",
 		icon: "leaf",
-		description: "Embracing creative ideas and forward-thinking solutions.",
+		description:
+			"Encouraging continuous learning, personal development and the confidence to embrace new opportunities.",
 	},
 	{
 		title: "Collaboration",
 		icon: "users",
-		description: "Building meaningful partnerships that create shared value.",
+		description:
+			"Working with individuals, organisations and professionals to create valuable learning and development experiences.",
 	},
 	{
 		title: "Impact",
 		icon: "heart",
 		description:
-			"Prioritising measurable outcomes and sustainable transformation.",
+			"Focusing on meaningful improvements in people's lives, professional development and organisational growth.",
 	},
 ];
 
@@ -60,23 +63,23 @@ export type Differentiator = {
 
 export const differentiators: Differentiator[] = [
 	{
-		title: "Curated experiences",
+		title: "Practical learning",
 		description:
-			"Every gathering is intentional and considered, never a random event on a calendar.",
+			"Learning experiences designed to help people build useful skills and apply what they learn in everyday life and work.",
 	},
 	{
-		title: "Network power",
+		title: "Women-centred development",
 		description:
-			"Genuine access to high value women who open doors you did not know existed.",
+			"Supporting women to build confidence, strengthen their abilities and explore opportunities for personal and financial growth.",
 	},
 	{
-		title: "Emotional safety",
+		title: "Personal and professional growth",
 		description:
-			"A confidential space built on trust, where you can finally let loose.",
+			"Bringing together personal development, communication, leadership and wellness to support growth in different areas of life.",
 	},
 	{
-		title: "Holistic integration",
+		title: "Informed financial empowerment",
 		description:
-			"Wellness, lifestyle and opportunity woven together into one considered whole.",
+			"Creating opportunities for women to learn about wealth creation and explore options such as real estate investment with access to relevant professional guidance.",
 	},
 ];
