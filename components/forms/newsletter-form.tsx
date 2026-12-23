@@ -2,31 +2,34 @@
 
 import { useState, type FormEvent } from "react";
 import { Check, Loader2 } from "lucide-react";
+import { postForm } from "@/lib/post-form";
+import { emailPattern } from "@/lib/validation";
+import { Honeypot } from "./honeypot";
 
 type State = "idle" | "loading" | "success" | "error";
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
+  const [extra, setExtra] = useState("");
   const [message, setMessage] = useState("");
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!emailPattern.test(email)) {
+    if (!emailPattern.test(email.trim())) {
       setState("error");
       setMessage("Please enter a valid email address.");
       return;
     }
     setState("loading");
-    // No email backend is connected yet. Simulate a brief pause, then show a
-    // clearly labelled demonstration result rather than pretending to send.
-    await new Promise((r) => setTimeout(r, 800));
+    const error = await postForm("/api/newsletter", { email, extra });
+    if (error) {
+      setState("error");
+      setMessage(`${error} Please try again.`);
+      return;
+    }
     setState("success");
-    setMessage(
-      "Demonstration only. Connect an email service to capture subscribers. Your address was not stored."
-    );
+    setMessage("Thank you for subscribing.");
     setEmail("");
   }
 
@@ -43,6 +46,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="w-full">
+      <Honeypot value={extra} onChange={setExtra} />
       <div className="flex flex-col gap-3 sm:flex-row">
         <label htmlFor="newsletter-email" className="sr-only">
           Email address
@@ -50,6 +54,7 @@ export function NewsletterForm() {
         <input
           id="newsletter-email"
           type="email"
+          maxLength={254}
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);

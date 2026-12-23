@@ -49,11 +49,25 @@ the files into `public/images/` and swap each `ImagePlaceholder` for a
 - `/programmes` Programmes and events
 - `/contact` Contact
 
+## Forms setup
+
+Submissions go to `app/api/contact` and `app/api/newsletter`, which save them to
+Supabase and email them to the owner through Resend.
+
+1. Create a Supabase project and run `supabase/schema.sql` in its SQL Editor.
+2. Create a Resend account **using the owner's email** (the one in
+   `lib/config.ts`) and create an API key. Without a verified domain, Resend
+   only delivers to the address the account was registered with.
+3. Copy `.env.example` to `.env.local` and fill it in. Add the same variables
+   in Vercel, then redeploy.
+
+If only one of the two services fails, the visitor still sees success and the
+failure is logged with the prefix `[forms]` in the Vercel logs.
+
 ## Notes
 
-- The contact and newsletter forms validate input but are not yet wired to a
-  backend. They show a clearly labelled demonstration state rather than
-  pretending to send. Connect an email service when ready.
+- The contact and newsletter forms save to Supabase and email the site owner.
+  See "Forms setup" above.
 - All copy is placeholder material written in the brand voice. No biography,
   credentials or testimonials have been invented.
 - The private brand source material lives in the `.brief` folder (ignored by git).
