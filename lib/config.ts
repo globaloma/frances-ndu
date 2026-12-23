@@ -13,7 +13,7 @@ export const siteConfig = {
 		"Frances Ndu Consults supports women through personal development, financial empowerment and wellness, while helping individuals and organisations build confidence, strengthen professional skills and achieve meaningful growth.",
 	url: "https://francesndu.com",
 
- 	contact: {
+	contact: {
 		// Digits only, international format, no plus sign or spaces.
 		whatsappNumber: "2347080815918",
 		email: "francesnduconsults@gmail.com",
@@ -22,9 +22,10 @@ export const siteConfig = {
 	},
 
 	social: {
-		instagram: "#",
+		instagram:
+			"https://www.instagram.com/todayshappywoman?bqrl=MWZuaHRieHU0MnVsdQ==",
 		linkedin: "#",
-		facebook: "#",
+		facebook: "https://www.facebook.com/share/1EPFkivSpm/?mibextid=wwXIfr",
 		youtube: "#",
 	},
 } as const;

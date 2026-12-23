@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, Linkedin, Facebook, Youtube, Mail, MapPin } from "lucide-react";
+import { Instagram, Linkedin, Facebook, Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { primaryNav, serviceLinks } from "@/data/navigation";
 import { siteConfig } from "@/lib/config";
@@ -9,7 +9,6 @@ const socials = [
   { label: "Instagram", href: siteConfig.social.instagram, Icon: Instagram },
   { label: "LinkedIn", href: siteConfig.social.linkedin, Icon: Linkedin },
   { label: "Facebook", href: siteConfig.social.facebook, Icon: Facebook },
-  { label: "YouTube", href: siteConfig.social.youtube, Icon: Youtube },
 ];
 
 export function SiteFooter() {
