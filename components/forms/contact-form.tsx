@@ -3,11 +3,13 @@
 import { useState, type FormEvent } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { serviceLinks } from "@/data/navigation";
+import { postForm } from "@/lib/post-form";
+import { emailPattern } from "@/lib/validation";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { Honeypot } from "./honeypot";
 
 type State = "idle" | "loading" | "success" | "error";
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const interests = [
   ...serviceLinks.map((s) => s.label),
@@ -21,6 +23,8 @@ const fieldBase =
 export function ContactForm() {
   const [state, setState] = useState<State>("idle");
   const [errors, setErrors] = useState<Errors>({});
+  const [submitError, setSubmitError] = useState("");
+  const [extra, setExtra] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -40,7 +44,7 @@ export function ContactForm() {
     const next: Errors = {};
     if (!form.name.trim()) next.name = "Please enter your full name.";
     if (!form.email.trim()) next.email = "Please enter your email address.";
-    else if (!emailPattern.test(form.email)) next.email = "That email does not look right.";
+    else if (!emailPattern.test(form.email.trim())) next.email = "That email does not look right.";
     if (!form.message.trim()) next.message = "Please add a short message.";
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -48,14 +52,18 @@ export function ContactForm() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    setSubmitError("");
     if (!validate()) {
       setState("error");
       return;
     }
     setState("loading");
-    // No backend is connected yet. Simulate a request and then show an honest
-    // demonstration result. Nothing is actually sent or stored.
-    await new Promise((r) => setTimeout(r, 1000));
+    const error = await postForm("/api/contact", { ...form, extra });
+    if (error) {
+      setSubmitError(error);
+      setState("error");
+      return;
+    }
     setState("success");
   }
 
@@ -65,12 +73,10 @@ export function ContactForm() {
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 text-gold-300">
           <Check className="h-7 w-7" strokeWidth={1.8} />
         </span>
-        <h3 className="mt-6 font-serif text-2xl text-navy-900">Your details are ready to send</h3>
+        <h3 className="mt-6 font-serif text-2xl text-navy-900">Thank you for your message</h3>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-charcoal-soft">
-          This form is a working demonstration. No email service is connected yet,
-          so your message was not delivered or stored. Once a backend is added, this
-          is exactly where a real enquiry would be sent. For now, the quickest way to
-          reach Frances is on WhatsApp.
+          Your enquiry has been sent and we will be in touch. If you would like a
+          quicker reply, you can also reach Frances on WhatsApp.
         </p>
         <button
           type="button"
@@ -88,6 +94,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
+      <Honeypot value={extra} onChange={setExtra} />
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-[0.72rem] font-medium uppercase tracking-[0.14em] text-navy-900">
@@ -95,6 +102,7 @@ export function ContactForm() {
           </label>
           <input
             id="name"
+            maxLength={200}
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
             className={fieldBase}
@@ -110,6 +118,7 @@ export function ContactForm() {
           <input
             id="email"
             type="email"
+            maxLength={254}
             value={form.email}
             onChange={(e) => update("email", e.target.value)}
             className={fieldBase}
@@ -127,6 +136,7 @@ export function ContactForm() {
           </label>
           <input
             id="phone"
+            maxLength={50}
             value={form.phone}
             onChange={(e) => update("phone", e.target.value)}
             className={fieldBase}
@@ -159,6 +169,7 @@ export function ContactForm() {
         <textarea
           id="message"
           rows={5}
+          maxLength={5000}
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
           className={`${fieldBase} resize-none`}
@@ -182,6 +193,20 @@ export function ContactForm() {
         )}
       </button>
 
+      {submitError && (
+        <p className="text-sm text-terracotta" role="alert">
+          {submitError} Please try again, or{" "}
+          <a
+            href={buildWhatsAppLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4"
+          >
+            message us on WhatsApp
+          </a>
+          .
+        </p>
+      )}
     </form>
   );
 }
