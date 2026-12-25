@@ -1,52 +1,31 @@
+import { photos, type Photo as PhotoData } from "@/data/images";
+import { Photo } from "@/components/ui/photo";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
-import { Reveal } from "@/components/ui/reveal";
 
-/**
- * Forest of the brand: the recurring call to action on a deep navy field.
- * Reused on the homepage, service pages, about and more.
- */
+/** Closing call to action, used at the end of most pages. */
 export function ConsultationCTA({
-  eyebrow = "Begin",
-  heading = "Your growth deserves intention.",
-  text = "Step into a space built for women who choose depth over surface. Start with a private conversation, with no pressure and no performance.",
+  heading = "Ready to take your next step?",
+  text = "Start with a private conversation. Tell us what you would like to work on and we will help you find the right place to begin.",
   message,
+  photo = photos.conversation,
 }: {
-  eyebrow?: string;
   heading?: string;
   text?: string;
   message?: string;
+  photo?: PhotoData;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy-900 py-24 text-ivory grain sm:py-28">
-      <div className="absolute -left-20 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-gold/10 blur-3xl" />
-      <div className="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-terracotta/10 blur-3xl" />
-      <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
-        <Reveal>
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-gold" />
-            <span className="eyebrow text-gold-300">{eyebrow}</span>
-            <span className="h-px w-8 bg-gold" />
-          </div>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2 className="mx-auto mt-7 max-w-3xl font-serif text-[2.4rem] font-medium leading-[1.08] sm:text-5xl balance">
-            {heading}
-          </h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ivory/70">
-            {text}
-          </p>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <WhatsAppButton variant="gold" size="lg" message={message} />
-            <span className="text-xs uppercase tracking-[0.18em] text-ivory/40">
-              Opens WhatsApp
-            </span>
-          </div>
-        </Reveal>
+    <section className="grid bg-navy-light text-white lg:grid-cols-2">
+      <div className="flex flex-col justify-center px-5 py-16 sm:px-8 sm:py-24 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-16">
+        <h2 className="title-lg">{heading}</h2>
+        <p className="mt-6 max-w-lg text-lg">{text}</p>
+        <WhatsAppButton size="lg" message={message} className="mt-9 self-start" />
       </div>
+      <Photo
+        photo={photo}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className="min-h-80 lg:min-h-[34rem]"
+      />
     </section>
   );
 }

@@ -1,5 +1,3 @@
-import type { IconName } from "./services";
-
 /**
  * Core brand content for Frances Ndu Consults.
  * Vision, mission, values and approach.
@@ -13,44 +11,37 @@ export const mission =
 
 export type Value = {
 	title: string;
-	icon: IconName;
 	description: string;
 };
 
 export const values: Value[] = [
 	{
 		title: "Excellence",
-		icon: "sparkles",
 		description:
 			"Delivering quality training, services and experiences with care and professionalism.",
 	},
 	{
 		title: "Integrity",
-		icon: "compass",
 		description:
 			"Acting with honesty, transparency and accountability in every relationship.",
 	},
 	{
 		title: "Empowerment",
-		icon: "gem",
 		description:
 			"Sharing knowledge and building practical skills that help people make informed decisions and take meaningful steps forward.",
 	},
 	{
 		title: "Growth",
-		icon: "leaf",
 		description:
 			"Encouraging continuous learning, personal development and the confidence to embrace new opportunities.",
 	},
 	{
 		title: "Collaboration",
-		icon: "users",
 		description:
 			"Working with individuals, organisations and professionals to create valuable learning and development experiences.",
 	},
 	{
 		title: "Impact",
-		icon: "heart",
 		description:
 			"Focusing on meaningful improvements in people's lives, professional development and organisational growth.",
 	},
@@ -68,7 +59,7 @@ export const differentiators: Differentiator[] = [
 			"Learning experiences designed to help people build useful skills and apply what they learn in everyday life and work.",
 	},
 	{
-		title: "Women-centred development",
+		title: "Development centred on women",
 		description:
 			"Supporting women to build confidence, strengthen their abilities and explore opportunities for personal and financial growth.",
 	},

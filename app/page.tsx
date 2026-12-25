@@ -5,23 +5,23 @@ import { AboutPreview } from "@/components/sections/about-preview";
 import { ValuesSection } from "@/components/sections/values-section";
 import { OrganisationsSection } from "@/components/sections/organisation-section";
 import { ProgrammesSection } from "@/components/sections/programmes-section";
-import { TestimonialsSection } from "@/components/sections/testimonials-section";
+import { VideoSection } from "@/components/sections/video-section";
 import { ConsultationCTA } from "@/components/sections/consultation-cta";
 import { NewsletterSection } from "@/components/sections/newsletter-section";
 
 export default function HomePage() {
-	return (
-		<>
-			<Hero />
-			<IntroSection />
-			<ServicesSection />
-			<AboutPreview />
-			<ValuesSection />
-			<OrganisationsSection />
-			<ProgrammesSection />
-			<TestimonialsSection />
-			<ConsultationCTA />
-			<NewsletterSection />
-		</>
-	);
+  return (
+    <>
+      <Hero />
+      <IntroSection />
+      <ServicesSection />
+      <AboutPreview />
+      <ValuesSection />
+      <OrganisationsSection />
+      <ProgrammesSection />
+      <VideoSection />
+      <ConsultationCTA />
+      <NewsletterSection />
+    </>
+  );
 }

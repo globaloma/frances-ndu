@@ -1,72 +1,52 @@
-import { SectionHeading } from "@/components/ui/section-heading";
-import { ServiceCard } from "@/components/cards/service-card";
-import { Button } from "@/components/ui/buttons";
-import { Reveal } from "@/components/ui/reveal";
+import Link from "next/link";
+import { servicePhotos } from "@/data/images";
 import { services } from "@/data/services";
+import { Photo } from "@/components/ui/photo";
+import { TextLink } from "@/components/ui/buttons";
+import { Reveal } from "@/components/ui/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { cn } from "@/lib/utils";
 
+/** One tall photo and two wide ones, each linking to a service. */
 export function ServicesSection() {
-	return (
-		<section className="relative bg-cream py-24 sm:py-28">
-			<div className="mx-auto max-w-7xl px-5 sm:px-8">
-				<div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-					<SectionHeading
-						eyebrow="How We Help"
-						title={
-							<>
-								Support for Your
-								<br className="hidden sm:block" /> Growth and Development.
-							</>
-						}
-					/>
+  return (
+    <section className="py-20 sm:py-28">
+      <div className="wrap">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading title="How we can help you grow" />
+          <p className="flex-none pb-1 text-lg">
+            <TextLink href="/services">See all services</TextLink>
+          </p>
+        </div>
 
-					<Reveal delay={0.1} className="hidden lg:block">
-						<Button href="/services" variant="outline" withArrow>
-							All Services
-						</Button>
-					</Reveal>
-				</div>
-
-				<div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-					{services.map((service, i) => (
-						<Reveal key={service.slug} delay={(i % 3) * 0.08}>
-							<ServiceCard service={service} index={i} />
-						</Reveal>
-					))}
-
-					{/* Enquiry panel alongside the three service cards */}
-					<Reveal delay={0.16} className="sm:col-span-2 lg:col-span-1">
-						<div className="flex h-full flex-col justify-between bg-navy-900 p-8 text-ivory grain">
-							<div>
-								<h3 className="font-serif text-2xl text-ivory">
-									Not sure where to begin?
-								</h3>
-
-								<p className="mt-3 text-[0.95rem] leading-relaxed text-ivory/70">
-									Whether you're interested in soft skills training, personal
-									development, financial empowerment or women's wellness, get in
-									touch to discuss your needs and the right next step.
-								</p>
-							</div>
-
-							<div className="mt-8">
-								<Button href="/contact" variant="outlineLight" withArrow>
-									Make an Enquiry
-								</Button>
-							</div>
-						</div>
-					</Reveal>
-				</div>
-
-				<div className="mt-10 lg:hidden">
-					<Button
-						href="/services"
-						variant="outline"
-						withArrow
-						className="w-full">
-						All Services
-					</Button>
-				</div>
-			</div>
-		</section>
-	);
+        <div className="mt-10 grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-2">
+          {services.map((service, i) => (
+            <Reveal key={service.slug} className={cn(i === 0 && "lg:row-span-2")}>
+              <Link
+                href={`/services/${service.slug}`}
+                className={cn(
+                  "group relative flex h-full min-h-96 items-end overflow-hidden text-white lg:min-h-80",
+                  i === services.length - 1 && "petal"
+                )}
+              >
+                <Photo
+                  photo={servicePhotos[service.slug].main}
+                  sizes="(min-width: 1024px) 40rem, 100vw"
+                  className="!absolute inset-0"
+                  imageClassName="transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 via-35% to-transparent to-75%" />
+                <span className="relative block max-w-lg p-6 sm:p-8">
+                  <span className="block text-2xl font-extrabold leading-tight tracking-[-0.02em] sm:text-3xl">
+                    {service.title}
+                  </span>
+                  <span className="mt-2 block">{service.tagline}</span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

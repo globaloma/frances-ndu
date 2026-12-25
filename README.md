@@ -1,6 +1,6 @@
 # Frances Ndu Consults
 
-A premium website for Frances Ndu, a private wellness and lifestyle ecosystem for women. Built with Next.js, TypeScript, Tailwind CSS and Framer Motion.
+A premium website for Frances Ndu, a private wellness and lifestyle ecosystem for women. Built with Next.js, TypeScript and Tailwind CSS.
 
 ## Getting started
 
@@ -25,29 +25,32 @@ Everything is designed to be edited in one obvious place.
 | WhatsApp number, email, location, social links | `lib/config.ts` |
 | Default WhatsApp message | `lib/config.ts` |
 | Colours, fonts, spacing tokens | `app/globals.css` (the `@theme` block) |
-| The logo mark | `components/ui/logo.tsx` and `public/favicon.svg` |
+| All photos | `data/images.ts` |
+| The logo | `public/images/logo`, plus `app/icon.png` and `app/apple-icon.png` for browser and phone icons |
+| Social sharing image | `app/opengraph-image.jpg` |
 | Service page content | `data/services.ts` |
 | Programmes and events | `data/programmes.ts` |
 | The five pillars | `data/pillars.ts` |
 | Mission, vision, values, tiers | `data/brand.ts` |
-| Testimonials (currently sample placeholders) | `data/testimonials.ts` |
+| Client videos | `components/sections/video-section.tsx` |
 | Navigation links | `data/navigation.ts` |
 
-## Replacing image placeholders
+## Replacing the stock photos
 
-Images are shown with the `ImagePlaceholder` component
-(`components/ui/image-placeholder.tsx`). When real photography is ready, drop
-the files into `public/images/` and swap each `ImagePlaceholder` for a
-`next/image`. Every placeholder is labelled so you can see what belongs there.
+Photos in `public/images/stock` are temporary stock images, listed with their
+sources in `CREDITS.md` there. To use a real photo, add it to `public/images`
+and update its `src` and `alt` in `data/images.ts`. Every page updates.
 
 ## Pages
 
 - `/` Home
 - `/about` About Frances
 - `/services` Services overview
-- `/services/[soft-skills | communication-skills | leadership | wellness-coaching | womens-empowerment]`
+- `/services/[soft-skills-training | personal-development-financial-empowerment | womens-wellness]`
 - `/programmes` Programmes and events
 - `/contact` Contact
+- `/privacy` Privacy policy. Update it if the forms or services behind them change.
+- `/sitemap.xml` and `/robots.txt` for search engines, built from `data/navigation.ts`
 
 ## Forms setup
 
@@ -71,3 +74,5 @@ failure is logged with the prefix `[forms]` in the Vercel logs.
 - All copy is placeholder material written in the brand voice. No biography,
   credentials or testimonials have been invented.
 - The private brand source material lives in the `.brief` folder (ignored by git).
+- Do not run `npm run build` while `npm run dev` is running. They share the `.next`
+  folder and the running site will lose its styles.

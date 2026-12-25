@@ -1,88 +1,40 @@
-import Link from "next/link";
-import { Reveal } from "./reveal";
+import type { Photo as PhotoData } from "@/data/images";
+import { Photo } from "./photo";
 import { cn } from "@/lib/utils";
 
-/** Shared hero for internal pages. Navy band that pairs with the gold header. */
+const tones = {
+  navy: "bg-navy text-white",
+  navyLight: "bg-navy-light text-white",
+  mist: "bg-mist text-ink",
+};
+
+/** Opening section for internal pages: a colour field beside a full height photo. */
 export function PageHero({
-  eyebrow,
   title,
   lead,
-  breadcrumb,
-  align = "left",
+  photo,
+  tone = "navy",
   children,
 }: {
-  eyebrow: string;
-  title: React.ReactNode;
-  lead?: string;
-  breadcrumb?: { label: string; href: string }[];
-  align?: "left" | "center";
+  title: string;
+  lead: string;
+  photo: PhotoData;
+  tone?: keyof typeof tones;
   children?: React.ReactNode;
 }) {
-  const isCenter = align === "center";
   return (
-    <section className="relative overflow-hidden bg-navy-900 text-ivory grain">
-      <div className="absolute -right-24 top-0 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-      <div
-        className={cn(
-          "mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20",
-          isCenter && "flex flex-col items-center text-center"
-        )}
-      >
-        {breadcrumb && (
-          <Reveal>
-            <nav
-              aria-label="Breadcrumb"
-              className={cn(
-                "mb-8 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-ivory/50",
-                isCenter && "justify-center"
-              )}
-            >
-              {breadcrumb.map((c, i) => (
-                <span key={c.href} className="flex items-center gap-2">
-                  {i > 0 && <span className="text-gold/40">/</span>}
-                  <Link href={c.href} className="transition-colors hover:text-gold-300">
-                    {c.label}
-                  </Link>
-                </span>
-              ))}
-            </nav>
-          </Reveal>
-        )}
-        <Reveal>
-          <div className={cn("flex items-center gap-3", isCenter && "justify-center")}>
-            <span className="h-px w-8 bg-gold" />
-            <span className="eyebrow text-gold-300">{eyebrow}</span>
-          </div>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h1
-            className={cn(
-              "mt-6 font-serif text-[2.6rem] font-medium leading-[1.04] sm:text-6xl lg:text-[4rem] balance",
-              isCenter ? "max-w-4xl" : "max-w-4xl"
-            )}
-          >
-            {title}
-          </h1>
-        </Reveal>
-        {lead && (
-          <Reveal delay={0.1}>
-            <p
-              className={cn(
-                "mt-7 max-w-2xl text-lg leading-relaxed text-ivory/70",
-                isCenter && "mx-auto"
-              )}
-            >
-              {lead}
-            </p>
-          </Reveal>
-        )}
-        {children && (
-          <Reveal delay={0.15}>
-            <div className={cn("mt-9", isCenter && "flex justify-center")}>{children}</div>
-          </Reveal>
-        )}
+    <section className={cn("grid lg:min-h-[36rem] lg:grid-cols-2", tones[tone])}>
+      <div className="flex flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-14">
+        <h1 className="title-xl lg:text-[clamp(2.6rem,4.3vw,4.2rem)]">{title}</h1>
+        <p className="mt-6 max-w-xl text-lg opacity-90">{lead}</p>
+        {children && <div className="mt-9">{children}</div>}
       </div>
+      <Photo
+        photo={photo}
+        priority
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className="petal min-h-80 sm:min-h-[28rem]"
+      />
     </section>
   );
 }

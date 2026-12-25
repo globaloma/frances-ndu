@@ -3,20 +3,6 @@
  * Content is based on the services and activities confirmed so far.
  */
 
-export type IconName =
-	| "sparkles"
-	| "message"
-	| "compass"
-	| "leaf"
-	| "gem"
-	| "users"
-	| "heart"
-	| "flower"
-	| "mic"
-	| "crown"
-	| "map"
-	| "map-pin";
-
 export type ServiceTopic = {
 	title: string;
 	description: string;
@@ -36,7 +22,6 @@ export type Service = {
 	slug: string;
 	title: string;
 	shortTitle: string;
-	icon: IconName;
 	eyebrow: string;
 	tagline: string;
 	intro: string;
@@ -54,7 +39,6 @@ export const services: Service[] = [
 		slug: "soft-skills-training",
 		title: "Soft Skills Training",
 		shortTitle: "Soft Skills",
-		icon: "sparkles",
 		eyebrow: "Skills for personal and professional growth",
 		tagline:
 			"Build the confidence and people skills that help you work and relate better with others.",
@@ -107,7 +91,7 @@ export const services: Service[] = [
 					"Express your thoughts and ideas more clearly and confidently.",
 			},
 			{
-				title: "Greater self-confidence",
+				title: "Greater confidence",
 				description:
 					"Become more comfortable contributing ideas, speaking up and taking responsibility.",
 			},
@@ -163,7 +147,6 @@ export const services: Service[] = [
 		slug: "personal-development-financial-empowerment",
 		title: "Personal Development & Financial Empowerment",
 		shortTitle: "Personal & Financial Growth",
-		icon: "gem",
 		eyebrow: "Personal growth and financial awareness",
 		tagline:
 			"Develop yourself, understand your opportunities and take informed steps towards your financial goals.",
@@ -175,10 +158,10 @@ export const services: Service[] = [
 			{
 				title: "Personal Development",
 				description:
-					"Build self-awareness, recognise your strengths and identify areas where you want to grow.",
+					"Understand yourself better, recognise your strengths and identify areas where you want to grow.",
 			},
 			{
-				title: "Confidence and Self-Belief",
+				title: "Confidence and Belief in Yourself",
 				description:
 					"Develop a stronger sense of your abilities and become more confident in pursuing your goals.",
 			},
@@ -204,14 +187,14 @@ export const services: Service[] = [
 			},
 		],
 		audience: [
-			"Women interested in personal development and self-improvement",
+			"Women interested in personal development and growth",
 			"Women who want to build confidence and become more intentional about their goals",
 			"Women interested in learning about wealth creation opportunities",
 			"Women who want to understand real estate investment opportunities",
 		],
 		benefits: [
 			{
-				title: "Greater self-awareness",
+				title: "A better understanding of yourself",
 				description:
 					"Develop a clearer understanding of your strengths, goals and areas for growth.",
 			},
@@ -277,7 +260,6 @@ export const services: Service[] = [
 		slug: "womens-wellness",
 		title: "Women's Wellness",
 		shortTitle: "Women's Wellness",
-		icon: "leaf",
 		eyebrow: "Wellbeing, connection and experience",
 		tagline:
 			"Make room for activities, experiences and connections that support your wellbeing.",
@@ -289,7 +271,7 @@ export const services: Service[] = [
 			{
 				title: "Golf",
 				description:
-					"Take part in golf-related activities and enjoy opportunities to learn, participate and connect with other women.",
+					"Take part in golf activities and enjoy opportunities to learn, participate and connect with other women.",
 			},
 			{
 				title: "Exercise and Physical Activity",

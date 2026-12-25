@@ -29,7 +29,7 @@ export function ScrollToTop() {
 			aria-label="Scroll to top"
 			title="Back to top"
 			disabled={!visible}
-			className={`fixed bottom-24 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-navy-900 text-gold-300 shadow-lg ring-1 ring-gold/40 transition-all duration-500 hover:scale-105 hover:bg-navy-800 ${
+			className={`fixed bottom-24 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-lg transition-all duration-300 hover:bg-mist ${
 				visible ?
 					"translate-y-0 opacity-100"
 				:	"pointer-events-none translate-y-4 opacity-0"

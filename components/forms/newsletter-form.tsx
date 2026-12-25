@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { Check, Loader2 } from "lucide-react";
 import { postForm } from "@/lib/post-form";
 import { emailPattern } from "@/lib/validation";
@@ -35,11 +36,11 @@ export function NewsletterForm() {
 
   if (state === "success") {
     return (
-      <div className="flex items-start gap-3 border border-gold/30 bg-navy-850 p-5 text-left">
-        <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-gold text-navy-900">
+      <div className="flex items-center gap-3 bg-white p-5">
+        <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-navy text-gold">
           <Check className="h-4 w-4" strokeWidth={2} />
         </span>
-        <p className="text-sm leading-relaxed text-ivory/80">{message}</p>
+        <p className="font-semibold">{message}</p>
       </div>
     );
   }
@@ -61,12 +62,12 @@ export function NewsletterForm() {
             if (state === "error") setState("idle");
           }}
           placeholder="Your email address"
-          className="flex-1 border border-gold/25 bg-navy-850 px-5 py-3.5 text-sm text-ivory placeholder:text-ivory/40 transition-colors focus:border-gold focus:outline-none"
+          className="min-h-14 flex-1 rounded-full border-2 border-white bg-white px-6 text-base placeholder:text-ink-soft/80 transition-colors focus:border-navy focus:outline-none"
         />
         <button
           type="submit"
           disabled={state === "loading"}
-          className="inline-flex items-center justify-center gap-2 bg-gold px-7 py-3.5 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-navy-900 transition-colors hover:bg-gold-300 disabled:opacity-70"
+          className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-navy px-8 text-lg font-semibold text-white transition-colors hover:bg-navy-light disabled:opacity-70"
         >
           {state === "loading" ? (
             <>
@@ -77,8 +78,15 @@ export function NewsletterForm() {
           )}
         </button>
       </div>
+      <p className="mt-3 text-base">
+        You can leave at any time. See our{" "}
+        <Link href="/privacy" className="underline underline-offset-4">
+          privacy policy
+        </Link>
+        .
+      </p>
       {state === "error" && (
-        <p className="mt-3 text-sm text-terracotta" role="alert">
+        <p className="mt-3 font-medium text-error" role="alert">
           {message}
         </p>
       )}

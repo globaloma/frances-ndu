@@ -1,119 +1,90 @@
 import Link from "next/link";
-import { Instagram, Linkedin, Facebook, Mail, MapPin } from "lucide-react";
+import { Instagram, Linkedin, Facebook } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { primaryNav, serviceLinks } from "@/data/navigation";
 import { siteConfig } from "@/lib/config";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-const socials = [
+/** Only accounts with a real link in lib/config.ts are shown. */
+export const socials = [
   { label: "Instagram", href: siteConfig.social.instagram, Icon: Instagram },
   { label: "LinkedIn", href: siteConfig.social.linkedin, Icon: Linkedin },
   { label: "Facebook", href: siteConfig.social.facebook, Icon: Facebook },
-];
+].filter((social) => (social.href as string) !== "#");
+
+const link = "inline-block py-1 text-white/75 transition-colors hover:text-white";
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="relative overflow-hidden bg-navy-950 text-ivory grain">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-        <div className="grid gap-14 lg:grid-cols-12">
-          {/* Brand */}
-          <div className="lg:col-span-4">
-            <Logo tone="gold" />
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-ivory/60">
-              {siteConfig.description}
-            </p>
-            <div className="mt-7 flex gap-3">
+    <footer className="bg-navy text-white">
+      <div className="wrap py-16 sm:py-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.4fr_1.3fr]">
+          <div>
+            <Logo />
+            <p className="mt-6 max-w-xs text-white/75">{siteConfig.tagline}</p>
+          </div>
+
+          <div>
+            <h2 className="font-bold">Explore</h2>
+            <ul className="mt-3">
+              {primaryNav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={link}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-bold">Services</h2>
+            <ul className="mt-3">
+              {serviceLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={link}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-bold">Get in touch</h2>
+            <ul className="mt-3">
+              <li className="py-1 text-white/75">{siteConfig.contact.location}</li>
+              <li>
+                <a href={`mailto:${siteConfig.contact.email}`} className={`${link} break-words`}>
+                  {siteConfig.contact.email}
+                </a>
+              </li>
+              <li>
+                <a href={buildWhatsAppLink()} target="_blank" rel="noopener noreferrer" className={link}>
+                  WhatsApp {siteConfig.contact.phoneDisplay}
+                </a>
+              </li>
+            </ul>
+            <div className="mt-4 flex gap-2">
               {socials.map(({ label, href, Icon }) => (
                 <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center border border-gold/25 text-gold-300 transition-all duration-300 hover:border-gold hover:bg-gold hover:text-navy-900"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold hover:text-navy"
                 >
-                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
-
-          {/* Navigate */}
-          <div className="lg:col-span-2">
-            <h3 className="eyebrow text-gold-300">Explore</h3>
-            <ul className="mt-6 space-y-3">
-              {primaryNav.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-ivory/70 transition-colors hover:text-gold-300"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div className="lg:col-span-3">
-            <h3 className="eyebrow text-gold-300">Services</h3>
-            <ul className="mt-6 space-y-3">
-              {serviceLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-ivory/70 transition-colors hover:text-gold-300"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="lg:col-span-3">
-            <h3 className="eyebrow text-gold-300">Get in touch</h3>
-            <ul className="mt-6 space-y-4 text-sm text-ivory/70">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 flex-none text-gold-300" strokeWidth={1.5} />
-                <span>{siteConfig.contact.location}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 flex-none text-gold-300" strokeWidth={1.5} />
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="transition-colors hover:text-gold-300"
-                >
-                  {siteConfig.contact.email}
-                </a>
-              </li>
-            </ul>
-            <a
-              href={buildWhatsAppLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 border-b border-gold/40 pb-1 text-[0.72rem] uppercase tracking-[0.18em] text-gold-300 transition-colors hover:border-gold"
-            >
-              Book a Consultation
-            </a>
-          </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-gold/12 pt-8 text-center sm:flex-row sm:text-left">
-          <p className="text-xs tracking-wide text-ivory/45">
-            {year} {siteConfig.name}. All rights reserved.
+        <div className="mt-14 flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/70">
+          <p>
+            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-xs text-ivory/45">
-            <Link href="/contact" className="transition-colors hover:text-gold-300">
-              Privacy Policy
-            </Link>
-            <Link href="/contact" className="transition-colors hover:text-gold-300">
-              Terms
-            </Link>
-          </div>
+          <Link href="/privacy" className="underline underline-offset-4 hover:text-white">
+            Privacy policy
+          </Link>
         </div>
       </div>
     </footer>

@@ -1,145 +1,94 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, X } from "lucide-react";
+import { X } from "lucide-react";
 import { primaryNav, serviceLinks } from "@/data/navigation";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
-import { Monogram } from "@/components/ui/logo";
-import { cn } from "@/lib/utils";
+import { Logo } from "@/components/ui/logo";
 
-export function MobileNavigation({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
-  const [servicesOpen, setServicesOpen] = useState(false);
+/** Full screen menu for phones and tablets. */
+export function MobileNavigation({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    onClose();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
-
-  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
 
+  useEffect(() => {
+    onClose();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  // The dialog is only for small screens, so close it if the window grows.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => desktop.matches && onClose();
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, [onClose]);
+
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[60] lg:hidden"
-        >
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="ml-auto flex h-full w-full max-w-sm flex-col bg-navy-900 grain"
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => (e.target as HTMLElement).closest("a") && onClose()}
+      aria-label="Menu"
+      className="m-0 h-dvh max-h-none w-full max-w-none bg-navy text-white"
+    >
+      <div className="flex min-h-full flex-col">
+        <div className="wrap flex h-20 flex-none items-center justify-between">
+          <Logo />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="-mr-2 flex h-12 w-12 items-center justify-center"
           >
-            <div className="flex items-center justify-between border-b border-gold/15 px-6 py-5">
-              <Monogram className="h-9 w-auto" tone="gold" />
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center text-ivory transition-colors hover:text-gold-300"
-              >
-                <X className="h-6 w-6" strokeWidth={1.5} />
-              </button>
-            </div>
+            <X className="h-7 w-7" aria-hidden="true" />
+          </button>
+        </div>
 
-            <nav className="flex-1 overflow-y-auto px-6 py-8">
-              <ul className="flex flex-col">
-                {primaryNav.map((link) => {
-                  if (link.label === "Services") {
-                    return (
-                      <li key="services" className="border-b border-gold/10">
-                        <button
-                          type="button"
-                          onClick={() => setServicesOpen((v) => !v)}
-                          aria-expanded={servicesOpen}
-                          className="flex w-full items-center justify-between py-4 font-serif text-2xl text-ivory"
-                        >
-                          Services
-                          <ChevronDown
-                            className={cn(
-                              "h-5 w-5 text-gold-300 transition-transform duration-300",
-                              servicesOpen && "rotate-180"
-                            )}
-                            strokeWidth={1.5}
-                          />
-                        </button>
-                        <AnimatePresence initial={false}>
-                          {servicesOpen && (
-                            <motion.ul
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.3 }}
-                              className="overflow-hidden"
-                            >
-                              <li>
-                                <Link
-                                  href="/services"
-                                  className="block py-2.5 text-sm uppercase tracking-[0.16em] text-gold-300"
-                                >
-                                  All Services
-                                </Link>
-                              </li>
-                              {serviceLinks.map((s) => (
-                                <li key={s.href}>
-                                  <Link
-                                    href={s.href}
-                                    className="block py-2.5 text-[0.95rem] text-ivory/75 transition-colors hover:text-gold-300"
-                                  >
-                                    {s.label}
-                                  </Link>
-                                </li>
-                              ))}
-                              <li className="pb-3" />
-                            </motion.ul>
-                          )}
-                        </AnimatePresence>
+        <nav className="wrap flex-1 py-6" aria-label="Mobile">
+          <ul className="space-y-1">
+            {primaryNav.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className="block py-2 text-4xl font-extrabold tracking-[-0.03em] aria-[current=page]:text-gold"
+                >
+                  {link.label}
+                </Link>
+                {link.href === "/services" && (
+                  <ul className="pb-3 pt-1">
+                    {serviceLinks.map((service) => (
+                      <li key={service.href}>
+                        <Link href={service.href} className="block py-2.5 text-lg font-medium leading-snug">
+                          {service.label}
+                        </Link>
                       </li>
-                    );
-                  }
-                  const isActive = pathname === link.href;
-                  return (
-                    <li key={link.href} className="border-b border-gold/10">
-                      <Link
-                        href={link.href}
-                        className={cn(
-                          "block py-4 font-serif text-2xl transition-colors",
-                          isActive ? "text-gold-300" : "text-ivory hover:text-gold-300"
-                        )}
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-            <div className="border-t border-gold/15 px-6 py-6">
-              <WhatsAppButton variant="gold" size="lg" className="w-full" />
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        <div className="wrap flex-none pb-8">
+          <WhatsAppButton size="lg" className="w-full" />
+        </div>
+      </div>
+    </dialog>
   );
 }

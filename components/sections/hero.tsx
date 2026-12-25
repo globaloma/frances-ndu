@@ -1,96 +1,41 @@
+import Image from "next/image";
+import { photos } from "@/data/images";
 import { Button } from "@/components/ui/buttons";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 
-import Image from "next/image";
-import { Reveal } from "@/components/ui/reveal";
-import { Sparkles } from "lucide-react";
-
+/** Frances's portrait stands directly on a background matched to its backdrop. */
 export function Hero() {
-	return (
-		<section className="relative overflow-hidden bg-ivory">
-			{/* Decorative background */}
-			<div className="pointer-events-none absolute -right-32 -top-24 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
-			<div className="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-navy-900/5 blur-3xl" />
+  return (
+    <section className="hero-backdrop overflow-hidden">
+      <div className="wrap grid lg:grid-cols-[1.08fr_1fr] lg:gap-6">
+        <div className="self-center pb-8 pt-12 sm:pt-16 lg:py-20">
+          <h1 className="title-xl">
+            Helping women grow in confidence, leadership and life.
+          </h1>
+          <p className="mt-6 max-w-lg text-lg sm:text-xl">
+            Leadership training, coaching and wellness with Frances Ndu, for women
+            ready to take their next step.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <WhatsAppButton size="lg" />
+            <Button href="/services" variant="outline" size="lg">
+              Explore our services
+            </Button>
+          </div>
+        </div>
 
-			<div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-24">
-				{/* Left */}
-				<div>
-					<Reveal>
-						<div className="flex items-center gap-3">
-							<span className="h-px w-10 bg-gold" />
-							<span className="eyebrow text-gold-600">
-								Women. Growth. Leadership.
-							</span>
-						</div>
-					</Reveal>
-
-					<Reveal delay={0.05}>
-						<h1 className="mt-7 font-serif text-[2.9rem] font-medium leading-[1.02] text-navy-900 sm:text-6xl lg:text-[4.4rem] balance">
-							Helping Women Grow in Confidence, Leadership and Life.
-						</h1>
-					</Reveal>
-
-					<Reveal delay={0.1}>
-						<p className="mt-7 max-w-xl text-lg leading-relaxed text-charcoal-soft">
-							Frances Ndu Consults supports women through leadership training,
-							coaching and wellness initiatives. We help women develop their
-							abilities, build confidence, improve their wellbeing and take
-							meaningful steps towards personal growth.
-						</p>
-					</Reveal>
-
-					<Reveal delay={0.15}>
-						<div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-							<Button href="/services" variant="primary" size="lg" withArrow>
-								Explore Our Services
-							</Button>
-
-							<WhatsAppButton variant="outline" size="lg" withArrow={false} />
-						</div>
-					</Reveal>
-
-					<Reveal delay={0.2}>
-						<div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-navy-900/10 pt-7">
-							{["Leadership Training", "Coaching", "Women's Wellness"].map(
-								(item) => (
-									<div key={item} className="flex items-center gap-2">
-										<span className="h-1.5 w-1.5 rounded-full bg-gold" />
-										<span className="text-[0.72rem] uppercase tracking-[0.18em] text-charcoal-soft">
-											{item}
-										</span>
-									</div>
-								),
-							)}
-						</div>
-					</Reveal>
-				</div>
-
-				{/* Right */}
-				<Reveal delay={0.15} className="relative">
-					<div className="relative">
-						<div className="absolute -right-4 -top-4 hidden h-full w-full border border-gold/40 sm:block" />
-
-						<div className="relative aspect-[4/5] overflow-hidden shadow-[var(--shadow-soft)]">
-							<Image
-								src="/images/frances-ndu.jpeg"
-								alt="Frances Ndu, founder of Frances Ndu Consults"
-								fill
-								priority
-								sizes="(min-width: 1024px) 45vw, (min-width: 640px) 80vw, 100vw"
-								className="object-cover"
-							/>
-						</div>
-
-						<div className="absolute -bottom-6 -left-6 hidden max-w-[14rem] border border-gold/30 bg-cream p-5 shadow-[var(--shadow-card)] sm:block">
-							<Sparkles className="h-5 w-5 text-gold-600" strokeWidth={1.5} />
-
-							<p className="mt-3 font-serif text-lg leading-snug text-navy-900">
-								Supporting women to grow and move forward.
-							</p>
-						</div>
-					</div>
-				</Reveal>
-			</div>
-		</section>
-	);
+        <div className="relative mx-auto aspect-square w-full max-w-[40rem] self-end lg:-mr-6 lg:w-[calc(100%+1.5rem)]">
+          <Image
+            src={photos.frances.src}
+            alt={photos.frances.alt}
+            fill
+            priority
+            quality={90}
+            sizes="(min-width: 1024px) 40rem, 100vw"
+            className="portrait-blend object-cover"
+          />
+        </div>
+      </div>
+    </section>
+  );
 }
