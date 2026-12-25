@@ -14,7 +14,7 @@ export const photos = {
 		alt: "Frances Ndu, founder of Frances Ndu Consults",
 	},
 	presenting: {
-		src: `${stock}/presenting.jpg`,
+		src: "/images/frances-speaking-at-Woodi.jpg",
 		alt: "A woman speaking to a group during a workshop",
 	},
 	laptop: {
@@ -31,8 +31,8 @@ export const photos = {
 		alt: "A team in discussion around a meeting table",
 	},
 	conversation: {
-		src: `${stock}/conversation.jpg`,
-		alt: "Three women talking together on a sofa",
+		src: "/images/frances-teaching.jpg",
+		alt: "Frances Ndu speaking at Defence Space Administration Officers Wives Association (DSAOWA) on international women's day celebration",
 	},
 	gathering: {
 		src: `${stock}/gathering.jpg`,
