@@ -11,7 +11,7 @@ export const siteConfig = {
 	tagline: "Empowering Women. Developing People. Transforming Lives.",
 	description:
 		"Frances Ndu Consults supports women through personal development, financial empowerment and wellness, while helping individuals and organisations build confidence, strengthen professional skills and achieve meaningful growth.",
-	url: "https://francesndu.com",
+	url: "https://www.francesnduconsults.com",
 
 	contact: {
 		// Digits only, international format, no plus sign or spaces.

@@ -27,10 +27,10 @@ Never put real keys in this repository.
 The API key alone is enough for submissions to reach Frances's inbox. Verifying
 the domain looks more professional and can help keep emails out of spam.
 
-1. Add francesndu.com in Resend, then add the DNS records it gives you wherever
+1. Add francesnduconsults.com in Resend, then add the DNS records it gives you wherever
    the domain's DNS is managed.
 2. Once it is verified, add this in Vercel and redeploy:
-   `RESEND_FROM` = `Frances Ndu Consults <website@francesndu.com>`
+   `RESEND_FROM` = `Frances Ndu Consults <website@francesnduconsults.com>`
 
 Without `RESEND_FROM`, emails still come from Resend's default address.
 
