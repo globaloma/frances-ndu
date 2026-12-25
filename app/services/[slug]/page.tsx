@@ -4,11 +4,13 @@ import { photos, servicePhotos } from "@/data/images";
 import { services, getService } from "@/data/services";
 import { ConsultationCTA } from "@/components/sections/consultation-cta";
 import { FAQAccordion } from "@/components/ui/accordion";
+import { JsonLd } from "@/components/ui/json-ld";
 import { PageHero } from "@/components/ui/page-hero";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
+import { serviceGraph } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -22,7 +24,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return { title: "Service" };
-  return { title: service.title, description: service.intro };
+  return { title: service.title, description: service.tagline };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -35,6 +37,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <JsonLd data={serviceGraph(service)} />
       <PageHero title={service.title} lead={service.intro} photo={main} tone="navy">
         <WhatsAppButton
          

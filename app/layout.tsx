@@ -5,7 +5,9 @@ import { SiteHeader } from "@/components/layout/header";
 import { SiteFooter } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
+import { JsonLd } from "@/components/ui/json-ld";
 import { siteConfig } from "@/lib/config";
+import { siteGraph } from "@/lib/structured-data";
 
 // The font is bundled in app/fonts so builds never depend on Google Fonts.
 const schibsted = localFont({
@@ -22,18 +24,11 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [
-    "women's wellness",
-    "leadership development",
-    "women's empowerment",
-    "lifestyle community",
-    "personal development",
-    "Frances Ndu",
-  ],
+  // "./" means the address of the page itself.
+  alternates: { canonical: "./" },
   openGraph: {
-    title: siteConfig.name,
-    description: siteConfig.description,
-    url: siteConfig.url,
+    url: "./",
+    locale: "en_NG",
     siteName: siteConfig.name,
     type: "website",
   },
@@ -52,6 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={schibsted.variable}>
       <body>
+        <JsonLd data={siteGraph} />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

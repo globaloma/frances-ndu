@@ -10,7 +10,7 @@ export const siteConfig = {
 	monogram: "FN",
 	tagline: "Empowering Women. Developing People. Transforming Lives.",
 	description:
-		"Frances Ndu Consults supports women through personal development, financial empowerment and wellness, while helping individuals and organisations build confidence, strengthen professional skills and achieve meaningful growth.",
+		"Frances Ndu Consults in Abuja, Nigeria offers soft skills training, coaching, financial empowerment and wellness for women and organisations.",
 	url: "https://www.francesnduconsults.com",
 
 	contact: {
@@ -22,8 +22,7 @@ export const siteConfig = {
 	},
 
 	social: {
-		instagram:
-			"https://www.instagram.com/todayshappywoman?bqrl=MWZuaHRieHU0MnVsdQ==",
+		instagram: "https://www.instagram.com/todayshappywoman",
 		linkedin: "#",
 		facebook: "https://www.facebook.com/share/1EPFkivSpm/?mibextid=wwXIfr",
 		youtube: "#",

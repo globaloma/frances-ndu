@@ -12,9 +12,9 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Frances Ndu",
   description:
-    "Learn about Frances Ndu Consults, a consulting and empowerment firm advancing personal development, professional excellence, women's wellness and sustainable wealth creation.",
+    "Meet Frances Ndu, founder of Frances Ndu Consults in Abuja, Nigeria. Her work covers personal development, leadership, coaching and women's wellness.",
 };
 
 export default function AboutPage() {
